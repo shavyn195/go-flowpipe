@@ -1,0 +1,97 @@
+{
+  "version": "2.0",
+  "name": "basic-pipeline",
+  "nodes": [
+    {
+      "id": "greet",
+      "name": "Greeting (Code)",
+      "nodeType": "CODE",
+      "functionId": "code",
+      "params": [
+        {
+          "name": "language",
+          "displayName": "Language",
+          "type": "options",
+          "value": "python",
+          "options": [
+            {"name": "Python", "value": "python"},
+            {"name": "Node.js", "value": "node"}
+          ]
+        },
+        {
+          "name": "code",
+          "displayName": "Code",
+          "type": "json",
+          "value": "print('Hello, flowpipe!')"
+        }
+      ],
+      "timeout": 30
+    },
+    {
+      "id": "upper",
+      "name": "Uppercase (Code)",
+      "nodeType": "CODE",
+      "functionId": "code",
+      "params": [
+        {
+          "name": "language",
+          "displayName": "Language",
+          "type": "options",
+          "value": "python",
+          "options": [
+            {"name": "Python", "value": "python"}
+          ]
+        },
+        {
+          "name": "code",
+          "displayName": "Code",
+          "type": "json",
+          "value": "import sys\ndata = sys.stdin.read().strip()\nprint(data.upper())"
+        },
+        {
+          "name": "input",
+          "displayName": "Input from upstream",
+          "type": "string",
+          "fromEdge": true,
+          "required": true
+        }
+      ],
+      "timeout": 30
+    },
+    {
+      "id": "exclaim",
+      "name": "Add Exclamation (Code)",
+      "nodeType": "CODE",
+      "functionId": "code",
+      "params": [
+        {
+          "name": "language",
+          "displayName": "Language",
+          "type": "options",
+          "value": "python",
+          "options": [
+            {"name": "Python", "value": "python"}
+          ]
+        },
+        {
+          "name": "code",
+          "displayName": "Code",
+          "type": "json",
+          "value": "import sys\ndata = sys.stdin.read().strip()\nprint(data + '!!!')"
+        },
+        {
+          "name": "input",
+          "displayName": "Input from upstream",
+          "type": "string",
+          "fromEdge": true,
+          "required": true
+        }
+      ],
+      "timeout": 30
+    }
+  ],
+  "edges": [
+    {"source": "greet", "target": "upper", "sourceOutput": "stdout", "targetInput": "input"},
+    {"source": "upper", "target": "exclaim", "sourceOutput": "stdout", "targetInput": "input"}
+  ]
+}

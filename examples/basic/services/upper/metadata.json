@@ -1,0 +1,7 @@
+{
+  "serviceId": "upper",
+  "type": "COMMAND",
+  "deployment": "SHELL",
+  "executable": "run.sh",
+  "commandTemplate": "sh {executable}"
+}

@@ -1,0 +1,96 @@
+{
+  "version": "2.0",
+  "name": "file-pipeline",
+  "nodes": [
+    {
+      "id": "generate",
+      "name": "Generate Sample Data",
+      "nodeType": "CODE",
+      "functionId": "code",
+      "params": [
+        {
+          "name": "language",
+          "displayName": "Language",
+          "type": "options",
+          "value": "python",
+          "options": [
+            {"name": "Python", "value": "python"}
+          ]
+        },
+        {
+          "name": "code",
+          "displayName": "Code",
+          "type": "json",
+          "value": "import json\nitems = [\n    {\"id\": 1, \"name\": \"Alice\", \"score\": 95},\n    {\"id\": 2, \"name\": \"Bob\", \"score\": 78},\n    {\"id\": 3, \"name\": \"Charlie\", \"score\": 88}\n]\nprint(json.dumps(items))"
+        }
+      ],
+      "timeout": 30
+    },
+    {
+      "id": "filter",
+      "name": "Filter High Scores",
+      "nodeType": "CODE",
+      "functionId": "code",
+      "params": [
+        {
+          "name": "language",
+          "displayName": "Language",
+          "type": "options",
+          "value": "python",
+          "options": [
+            {"name": "Python", "value": "python"}
+          ]
+        },
+        {
+          "name": "code",
+          "displayName": "Code",
+          "type": "json",
+          "value": "import sys, json\nraw = sys.stdin.read().strip()\nitems = json.loads(raw)\nhigh = [x for x in items if x.get('score', 0) >= 85]\nprint(json.dumps(high))"
+        },
+        {
+          "name": "input",
+          "displayName": "Input JSON",
+          "type": "json",
+          "fromEdge": true,
+          "required": true
+        }
+      ],
+      "timeout": 30
+    },
+    {
+      "id": "format",
+      "name": "Format as Report",
+      "nodeType": "CODE",
+      "functionId": "code",
+      "params": [
+        {
+          "name": "language",
+          "displayName": "Language",
+          "type": "options",
+          "value": "python",
+          "options": [
+            {"name": "Python", "value": "python"}
+          ]
+        },
+        {
+          "name": "code",
+          "displayName": "Code",
+          "type": "json",
+          "value": "import sys, json\nraw = sys.stdin.read().strip()\nitems = json.loads(raw)\nprint('=== High Score Report ===')\nfor x in items:\n    print(f\"  #{x['id']} {x['name']}: {x['score']}\")\nprint(f\"Total: {len(items)} student(s)\")"
+        },
+        {
+          "name": "input",
+          "displayName": "Input JSON",
+          "type": "json",
+          "fromEdge": true,
+          "required": true
+        }
+      ],
+      "timeout": 30
+    }
+  ],
+  "edges": [
+    {"source": "generate", "target": "filter", "sourceOutput": "stdout", "targetInput": "input"},
+    {"source": "filter", "target": "format", "sourceOutput": "stdout", "targetInput": "input"}
+  ]
+}
